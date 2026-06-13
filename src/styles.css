@@ -1,0 +1,232 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand */
+  --color-navy: var(--navy);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-cream: var(--cream);
+
+  --font-sans: "Helvetica Neue", Arial, "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: Arial, "Helvetica Neue", "Inter", system-ui, sans-serif;
+  --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --navy: #271c44;
+  --purple: #5f289f;
+  --cyan: #0ab1e8;
+  --magenta: #a6259c;
+  --cream: #f1ede8;
+
+  --background: #f1ede8;
+  --foreground: #271c44;
+  --card: #ffffff;
+  --card-foreground: #271c44;
+  --popover: #ffffff;
+  --popover-foreground: #271c44;
+  --primary: #5f289f;
+  --primary-foreground: #ffffff;
+  --secondary: #271c44;
+  --secondary-foreground: #f1ede8;
+  --muted: #e7e2db;
+  --muted-foreground: #4b3f6b;
+  --accent: #0ab1e8;
+  --accent-foreground: #271c44;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: rgba(39, 28, 68, 0.12);
+  --input: rgba(39, 28, 68, 0.18);
+  --ring: #5f289f;
+}
+
+.dark {
+  --background: #271c44;
+  --foreground: #f1ede8;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: inherit;
+  }
+}
+
+@utility font-serif-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--cyan);
+}
+
+@keyframes gn-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(10, 177, 232, 0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(10, 177, 232, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(10, 177, 232, 0); }
+}
+
+@utility pulse-animate {
+  animation: gn-pulse 1.8s ease-out infinite;
+}
+
+@keyframes gn-marquee-y {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@utility marquee-y {
+  animation: gn-marquee-y 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-animate, .marquee-y { animation: none !important; }
+}
+
+@utility placeholder-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(166, 37, 156, 0.08),
+    rgba(166, 37, 156, 0.08) 8px,
+    rgba(166, 37, 156, 0.16) 8px,
+    rgba(166, 37, 156, 0.16) 16px
+  );
+  border: 1.5px dashed var(--magenta);
+  color: var(--magenta);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+/* ===== GreatNight redesign system ===== */
+
+:root {
+  --night: #171030; /* deep-night: hero depth behind navy */
+}
+
+@theme inline {
+  --color-night: var(--night);
+}
+
+/* Display voice: Arial Black, huge, tight, uppercase */
+@utility display-type {
+  font-family: "Arial Black", "Arial Bold", Arial, "Helvetica Neue", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+}
+
+/* Human voice: Garamond italic */
+@utility voice {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Floating chat bubbles (from the commercial) */
+@keyframes gn-float {
+  0%   { transform: translateY(14px) rotate(var(--tilt, 0deg)); }
+  50%  { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
+  100% { transform: translateY(14px) rotate(var(--tilt, 0deg)); }
+}
+@utility float-bubble {
+  animation: gn-float var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+/* Hero entrance */
+@keyframes gn-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@utility rise-in {
+  animation: gn-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Horizontal ticker */
+@keyframes gn-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@utility ticker-x {
+  animation: gn-ticker 28s linear infinite;
+  will-change: transform;
+}
+
+/* Soft radial glow for night sections */
+@utility night-glow {
+  background:
+    radial-gradient(56rem 32rem at 78% 12%, rgba(95, 40, 159, 0.45), transparent 62%),
+    radial-gradient(40rem 26rem at 12% 88%, rgba(10, 177, 232, 0.10), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--navy) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-bubble, .rise-in, .ticker-x { animation: none !important; }
+  .rise-in { opacity: 1 !important; }
+}
